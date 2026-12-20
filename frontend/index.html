@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contacts · Contact Management System</title>
+  <meta name="description" content="Contact manager with phone-number login, search, groups and birthday reminders.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Lucide icon paths, referenced with <use href="#i-name"> -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-cake" viewBox="0 0 24 24"><path d="M20 21v-8a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8M4 16s.5-1 2-1 2.5 2 4 2 2.5-2 4-2 2.5 2 4 2 2-1 2-1M2 21h20M7 8v3M12 8v3M17 8v3M7 4h.01M12 4h.01M17 4h.01"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="M12.6 2.6A2 2 0 0 0 11.2 2H4a2 2 0 0 0-2 2v7.2a2 2 0 0 0 .6 1.4l8.7 8.7a2.4 2.4 0 0 0 3.4 0l6.6-6.6a2.4 2.4 0 0 0 0-3.4z"/><circle cx="7.5" cy="7.5" r=".5"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect width="14" height="14" x="8" y="8" rx="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="m12 19-7-7 7-7M19 12H5"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8M21 3v5h-5M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16M8 16H3v5"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+  </svg>
+
+  <!-- ============ AUTH ============ -->
+  <main id="auth" class="auth">
+    <section class="auth-card" aria-labelledby="auth-title">
+      <div class="brand"><svg class="ico"><use href="#i-book"/></svg> Contacts</div>
+      <div id="auth-graphic"></div>
+      <h1 id="auth-title">Log in to your contacts</h1>
+      <p class="muted" id="auth-sub">Your contacts are private to your phone number</p>
+
+      <div class="tabs" role="tablist" aria-label="Log in or create an account">
+        <button role="tab" id="tab-login" aria-controls="auth-form" aria-selected="true" data-mode="login">Log in</button>
+        <button role="tab" id="tab-signup" aria-controls="auth-form" aria-selected="false" tabindex="-1" data-mode="signup">Create account</button>
+      </div>
+
+      <form id="auth-form" role="tabpanel" aria-labelledby="tab-login" novalidate>
+        <div class="field">
+          <label for="a-phone">Phone number</label>
+          <input id="a-phone" name="phone" inputmode="numeric" autocomplete="tel-national" maxlength="10" placeholder="10 digits" aria-describedby="a-phone-err">
+          <p class="err" id="a-phone-err"></p>
+        </div>
+        <div class="field">
+          <label for="a-pass">Password</label>
+          <div class="input-wrap">
+            <input id="a-pass" name="password" type="password" maxlength="29" autocomplete="current-password" aria-describedby="a-pass-err">
+            <button type="button" class="icon-btn" id="a-peek" aria-label="Show password" aria-pressed="false"><svg class="ico"><use href="#i-eye"/></svg></button>
+          </div>
+          <p class="err" id="a-pass-err"></p>
+        </div>
+        <div class="field">
+          <label for="a-cap">Type the code you see</label>
+          <div class="captcha-row">
+            <output class="captcha" id="a-code" aria-live="polite" aria-label="Captcha code">·····</output>
+            <button type="button" class="icon-btn" id="a-recap" aria-label="New code"><svg class="ico"><use href="#i-refresh"/></svg></button>
+            <input id="a-cap" name="captcha" maxlength="5" autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="a-cap-err">
+          </div>
+          <p class="err" id="a-cap-err"></p>
+        </div>
+        <p class="err form-err" id="a-form-err" role="alert"></p>
+        <button class="btn primary wide" id="a-submit" type="submit">Log in</button>
+      </form>
+      <p class="hint" id="demo-hint">Preview account: <b>9876543210</b> / <b>demo123</b></p>
+    </section>
+  </main>
+
+  <!-- ============ APP ============ -->
+  <div id="app" class="shell" hidden>
+    <aside class="side">
+      <div class="side-top">
+        <div class="brand"><svg class="ico"><use href="#i-book"/></svg> Contacts</div>
+        <button class="icon-btn only-mobile" id="logout-m" aria-label="Log out"><svg class="ico"><use href="#i-logout"/></svg></button>
+      </div>
+      <button class="btn primary new-btn" id="new-btn"><svg class="ico"><use href="#i-plus"/></svg> New contact</button>
+      <nav class="views" id="views" aria-label="Contact views"></nav>
+      <div class="me">
+        <span class="muted">Signed in as</span>
+        <b id="me-phone"></b>
+        <button class="btn ghost" id="logout"><svg class="ico"><use href="#i-logout"/></svg> Log out</button>
+      </div>
+    </aside>
+
+    <section class="main" aria-labelledby="view-title">
+      <div class="search">
+        <svg class="ico"><use href="#i-search"/></svg>
+        <input id="q" type="search" placeholder="Search by name or number" aria-label="Search contacts" autocomplete="off">
+        <kbd aria-hidden="true">/</kbd>
+      </div>
+      <h1 class="view-title" id="view-title"></h1>
+      <div id="notice"></div>
+      <div class="list-wrap">
+        <div id="list" class="list"></div>
+        <nav id="az" class="az" aria-label="Jump to letter"></nav>
+      </div>
+    </section>
+
+    <aside class="detail" id="detail" aria-label="Contact details"></aside>
+  </div>
+
+  <!-- ============ NEW CONTACT ============ -->
+  <dialog id="add" aria-labelledby="add-title">
+    <form id="add-form" novalidate>
+      <header class="dlg-head">
+        <h2 id="add-title">New contact</h2>
+        <button type="button" class="icon-btn" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+      </header>
+      <div class="field">
+        <label for="c-name">Name</label>
+        <input id="c-name" maxlength="49" autocomplete="off" aria-describedby="c-name-err">
+        <p class="err" id="c-name-err"></p>
+      </div>
+      <div class="field">
+        <label for="c-phone">Phone number</label>
+        <input id="c-phone" inputmode="numeric" maxlength="10" placeholder="10 digits" autocomplete="off" aria-describedby="c-phone-err">
+        <p class="err" id="c-phone-err"></p>
+      </div>
+      <fieldset class="field">
+        <legend>Group</legend>
+        <div class="seg">
+          <label><input type="radio" name="grp" value="Personal" checked><span>Personal</span></label>
+          <label><input type="radio" name="grp" value="Professional"><span>Professional</span></label>
+          <label><input type="radio" name="grp" value="custom"><span>Custom</span></label>
+        </div>
+        <input id="c-custom" list="custom-groups" maxlength="49" placeholder="e.g. Family, Gym, College friends" aria-label="Custom group name" aria-describedby="c-custom-err" hidden>
+        <datalist id="custom-groups"></datalist>
+        <p class="err" id="c-custom-err"></p>
+      </fieldset>
+      <div class="field">
+        <label for="c-bday">Birthday</label>
+        <input id="c-bday" type="date" aria-describedby="c-bday-err">
+        <p class="err" id="c-bday-err"></p>
+      </div>
+      <footer class="dlg-foot">
+        <button type="button" class="btn ghost" data-close>Cancel</button>
+        <button type="submit" class="btn primary">Save contact</button>
+      </footer>
+    </form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

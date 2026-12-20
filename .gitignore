@@ -1,0 +1,16 @@
+# Build output
+/cms
+*.exe
+*.o
+
+# Private data written by older versions of the program
+login.txt
+contacts_*.txt
+
+# Editors, Python and system files
+.vscode/
+.idea/
+__pycache__/
+.DS_Store
+Thumbs.db
+desktop.ini
